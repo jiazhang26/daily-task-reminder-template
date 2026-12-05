@@ -1,0 +1,74 @@
+{
+  "_说明": "把想用的渠道 enabled 改成 true 并填好字段，其余保持 false 即可。channel 类型可选: pushplus / serverchan / bark / wecom_bot / dingtalk / telegram / email / aliyun / twilio。",
+  "time": "09:00",
+  "message": {
+    "title": "每日任务提醒",
+    "title_mode": "summary",
+    "max_chars": 300
+  },
+  "channels": [
+    {
+      "type": "pushplus",
+      "enabled": false,
+      "token": "",
+      "channel": "wechat"
+    },
+    {
+      "type": "serverchan",
+      "enabled": false,
+      "sendkey": ""
+    },
+    {
+      "type": "bark",
+      "enabled": false,
+      "device_key": "",
+      "server": "https://api.day.app"
+    },
+    {
+      "type": "wecom_bot",
+      "enabled": false,
+      "webhook": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx"
+    },
+    {
+      "type": "dingtalk",
+      "enabled": false,
+      "webhook": "https://oapi.dingtalk.com/robot/send?access_token=xxx",
+      "secret": ""
+    },
+    {
+      "type": "telegram",
+      "enabled": false,
+      "bot_token": "",
+      "chat_id": ""
+    },
+    {
+      "type": "email",
+      "enabled": false,
+      "smtp_host": "smtp.qq.com",
+      "smtp_port": 465,
+      "ssl": true,
+      "username": "you@qq.com",
+      "password": "邮箱授权码",
+      "to": "you@qq.com"
+    },
+    {
+      "type": "aliyun",
+      "enabled": false,
+      "phone": "",
+      "access_key_id": "",
+      "access_key_secret": "",
+      "sign_name": "",
+      "template_code": "",
+      "template_param_key": "content",
+      "region": "cn-hangzhou"
+    },
+    {
+      "type": "twilio",
+      "enabled": false,
+      "account_sid": "",
+      "auth_token": "",
+      "from": "+12025550123",
+      "to": "+8613800138000"
+    }
+  ]
+}
