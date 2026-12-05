@@ -1,0 +1,8 @@
+# 别把密钥提交上去
+config.json
+logs/
+__pycache__/
+*.pyc
+_*.py
+.keepalive/
+github-upload.zip
