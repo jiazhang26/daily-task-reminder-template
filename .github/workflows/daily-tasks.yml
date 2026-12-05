@@ -1,0 +1,59 @@
+name: daily-task-reminder
+
+on:
+  schedule:
+    # UTC 01:00 = 北京时间 09:00（GitHub 的 cron 一律按 UTC 算）
+    - cron: "0 1 * * *"
+  workflow_dispatch: {}   # 也可以在网页上手动点一下立即运行
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-task-reminder
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Send daily tasks
+        env:
+          # 在仓库 Settings → Secrets and variables → Actions 里配置，
+          # 填哪个渠道就配哪个，没配的会是空字符串，脚本会自动跳过。
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PUSHPLUS_CHANNEL: ${{ secrets.PUSHPLUS_CHANNEL }}
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          BARK_DEVICE_KEY: ${{ secrets.BARK_DEVICE_KEY }}
+          BARK_SERVER: ${{ secrets.BARK_SERVER }}
+          WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
+          DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
+          DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python send_daily_tasks.py
+
+      # 可选：公共仓库里 60 天没有动静，GitHub 会自动停掉定时任务。
+      # 想彻底不管的话，把下面这段注释打开，每天自动提交一个心跳文件保持仓库活跃。
+      # - name: Keep-alive heartbeat
+      #   if: always()
+      #   run: |
+      #     mkdir -p .keepalive
+      #     date -u +"%Y-%m-%dT%H:%M:%SZ" > .keepalive/last-run.txt
+      #     git config user.name "github-actions[bot]"
+      #     git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      #     git add .keepalive/last-run.txt
+      #     git commit -m "chore: keep-alive $(date -u +%F)" || true
+      #     git push
