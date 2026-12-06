@@ -1,0 +1,13 @@
+name: schedule-probe
+on:
+  schedule:
+    - cron: "12 4 * * *"
+    - cron: "20 4 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "probe ok $(date -u)"
